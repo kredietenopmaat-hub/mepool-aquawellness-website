@@ -14,9 +14,9 @@ const playfair = Playfair_Display({
 })
 
 export const metadata: Metadata = {
-  title: 'AquaWellness | Premium Zwembad & Wellness - MEPOOL.BE',
+  title: 'Aqua Wellness | Premium Zwembad & Wellness',
   description: 'AquaWellness - Uw specialist in zwembadonderhoud, warmtepompen, zwembad rolluiken en infrarood cabines in België. Ontdek premium wellness voor uw thuis.',
-  keywords: 'zwembad onderhoud, warmtepompen, zwembad rolluiken, infrarood cabines, wellness, België, MEPOOL',
+  keywords: 'zwembad onderhoud, warmtepompen, zwembad rolluiken, infrarood cabines, wellness, België',
   icons: {
     icon: [
       {
