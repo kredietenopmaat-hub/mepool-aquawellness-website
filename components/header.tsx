@@ -49,9 +49,9 @@ export function Header() {
 
           {/* CTA Buttons */}
           <div className="hidden lg:flex items-center gap-4">
-            <a href="tel:+32123456789" className="flex items-center gap-2 text-sm text-white/80 hover:text-white transition-colors">
+            <a href="tel:+32470246430" className="flex items-center gap-2 text-sm text-white/80 hover:text-white transition-colors">
               <Phone className="w-4 h-4" />
-              <span>+32 471 040 416</span>
+              <span>+32 470 24 64 30</span>
             </a>
             <Button asChild className="bg-white text-[#1a3a5c] hover:bg-white/90">
               <Link href="/afspraak">Boek een afspraak</Link>
@@ -83,9 +83,9 @@ export function Header() {
                 </Link>
               ))}
               <div className="pt-4 border-t border-white/20">
-                <a href="tel:+32123456789" className="flex items-center gap-2 text-sm text-white/80 mb-4">
+                <a href="tel:+32470246430" className="flex items-center gap-2 text-sm text-white/80 mb-4">
                   <Phone className="w-4 h-4" />
-                  <span>+32 123 456 789</span>
+                  <span>+32 470 24 64 30</span>
                 </a>
                 <Button asChild className="w-full bg-white text-[#1a3a5c] hover:bg-white/90">
                   <Link href="/afspraak">Boek een afspraak</Link>
