@@ -14,7 +14,7 @@ const footerLinks = {
   support: [
     { label: "Contact", href: "#contact" },
     { label: "Service Aanvraag", href: "#contact" },
-    { label: "WhatsApp", href: "https://wa.me/32471040416" },
+    { label: "WhatsApp", href: "https://wa.me/32470246430" },
   ],
 }
 
@@ -47,19 +47,19 @@ export function Footer({ showProductAdmin = false }: { showProductAdmin?: boolea
             <div className="space-y-3">
 
               <a
-                href="tel:+32471040416"
+                href="tel:+32470246430"
                 className="flex items-center gap-2 text-sm opacity-80 hover:opacity-100 transition-opacity"
               >
                 <Phone className="w-4 h-4" />
-                +32 471 040 416
+                +32 470 24 64 30
               </a>
 
               <a
-                href="mailto:info@mepool.be"
+                href="mailto:info@aqua-wellness.com"
                 className="flex items-center gap-2 text-sm opacity-80 hover:opacity-100 transition-opacity"
               >
                 <Mail className="w-4 h-4" />
-                info@mepool.be
+                info@aqua-wellness.com
               </a>
 
               <div className="flex items-start gap-2 text-sm opacity-80">
@@ -108,7 +108,7 @@ export function Footer({ showProductAdmin = false }: { showProductAdmin?: boolea
             <div className="flex gap-4 mt-6">
 
               <a
-                href="https://wa.me/32471040416"
+                href="https://wa.me/32470246430"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-green-500 hover:bg-green-600 px-4 py-2 rounded-lg text-sm font-medium transition-colors"
