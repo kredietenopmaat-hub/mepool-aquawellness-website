@@ -1,7 +1,74 @@
+"use client"
+
 import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { ArrowRight } from "lucide-react"
+import { useEffect, useState } from "react"
+
+// One temporary, opt-in campaign. Set enabled=false if the participating stock is sold out.
+const WINTER_ACTION_ENABLED = true
+// End of 13 January 2027, Europe/Brussels (CET).
+const WINTER_ACTION_END = Date.parse("2027-01-14T00:00:00+01:00")
+
+function WinterAction() {
+  const [active, setActive] = useState(false)
+
+  useEffect(() => {
+    const refresh = () => setActive(WINTER_ACTION_ENABLED && Date.now() < WINTER_ACTION_END)
+    refresh()
+    const timer = window.setInterval(refresh, 60_000)
+    return () => window.clearInterval(timer)
+  }, [])
+
+  if (!active) return null
+
+  return (
+    <section
+      id="winteractie"
+      aria-labelledby="winteractie-title"
+      className="mb-12 scroll-mt-28 overflow-hidden rounded-2xl bg-[#163650] px-5 py-7 text-left text-white shadow-xl sm:px-8 sm:py-9 lg:scroll-mt-32"
+    >
+      <div className="mx-auto max-w-3xl">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-[#f4c27a] sm:text-sm">
+          Winteractie · Nieuwe voorraad infraroodcabines
+        </p>
+        <h2 id="winteractie-title" className="font-serif text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">
+          Buiten is het koud. <span className="text-[#f4c27a]">Thuis wacht de warmte.</span>
+        </h2>
+        <p className="mt-4 text-xl font-bold text-white sm:text-2xl">
+          Gratis levering &amp; standaardplaatsing
+        </p>
+        <p className="mt-3 text-base leading-relaxed text-white/90">
+          Gun uzelf een warm moment van rust, alleen, met z&apos;n tweeën of samen. Ontdek onze nieuwe voorraad van 1-, 2- en 3–4-persoonsinfraroodcabines.
+        </p>
+        <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <a
+            href="https://wa.me/32470246430?text=Hallo%20Tom%2C%20ik%20heb%20interesse%20in%20de%20winteractie%20voor%20infraroodcabines."
+            className="inline-flex min-h-11 items-center justify-center rounded-md bg-[#f4c27a] px-5 py-3 text-sm font-bold text-[#163650] hover:bg-[#ffda9d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            Vraag uw offerte aan
+          </a>
+          <Link
+            href="/afspraak"
+            className="inline-flex min-h-11 items-center justify-center rounded-md border border-white/60 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            Plan een showroombezoek
+          </Link>
+          <Link
+            href="/producten#infrarood"
+            className="inline-flex min-h-11 items-center justify-center rounded-md px-4 py-3 text-sm font-semibold text-white underline underline-offset-4 hover:text-[#f4c27a]"
+          >
+            Bekijk infraroodcabines
+          </Link>
+        </div>
+        <p className="mt-5 text-xs leading-relaxed text-white/85 sm:text-sm">
+          Bij aankoop van deelnemende modellen uit voorraad. Gratis levering en standaardplaatsing op een normaal bereikbare locatie binnen 30 km rijafstand vanaf onze showroom in Bonheiden. Langere afstanden, bijzonder transport en bijkomende werkzaamheden: vooraf afzonderlijke offerte. Geldig t/m 13 januari 2027, zolang de voorraad strekt.
+        </p>
+      </div>
+    </section>
+  )
+}
 
 export function Hero() {
   return (
@@ -31,6 +98,7 @@ export function Hero() {
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32">
         <div className="max-w-4xl mx-auto text-center">
+          <WinterAction />
           {/* Badge */}
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary text-secondary-foreground text-sm font-medium mb-8">
             <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
