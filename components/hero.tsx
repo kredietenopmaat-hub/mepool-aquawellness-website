@@ -42,6 +42,26 @@ function WinterAction() {
         <p className="mt-3 text-base leading-relaxed text-white/90">
           Gun uzelf een warm moment van rust, alleen, met z&apos;n tweeën of samen. Ontdek onze nieuwe voorraad van 1-, 2- en 3–4-persoonsinfraroodcabines.
         </p>
+        <div className="mt-6 grid items-center gap-5 rounded-xl border border-white/15 bg-white/5 p-3 sm:grid-cols-[minmax(0,200px)_1fr] sm:p-4">
+          <video
+            controls
+            playsInline
+            preload="none"
+            poster="/videos/winteractie-taiyi-v4-poster.jpg"
+            width={1080}
+            height={1920}
+            aria-label="Winteractie: de drie TAIYI-infraroodcabines"
+            className="mx-auto aspect-[9/16] w-full max-w-[220px] rounded-lg bg-black object-contain"
+          >
+            <source src="/videos/winteractie-taiyi-v4.mp4" type="video/mp4" />
+            Uw browser ondersteunt geen video. <a href="/videos/winteractie-taiyi-v4.mp4" className="underline">Bekijk de video</a>.
+          </video>
+          <div className="space-y-3">
+            <h3 className="font-serif text-xl font-semibold text-[#f4c27a] sm:text-2xl">Blader door onze wintercollectie</h3>
+            <p className="text-sm leading-relaxed text-white/90 sm:text-base">Ontdek in 20 seconden de TAIYI MP-6103 (1 persoon), MP-6203 (2 personen) en de ruime hoekcabine MP-6403.</p>
+            <p className="text-xs leading-relaxed text-white/85">Productbeelden: AI-kleurreconstructies op basis van leveranciersbeelden. Kleur, uitvoering, capaciteit en beschikbaarheid te bevestigen.</p>
+          </div>
+        </div>
         <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <a
             href="https://wa.me/32470246430?text=Hallo%20Tom%2C%20ik%20heb%20interesse%20in%20de%20winteractie%20voor%20infraroodcabines."
