@@ -17,7 +17,9 @@ put('style.css',styles+`
 `);
 const monthlyRate=Math.expm1(Math.log1p(0.0662)/12);
 const monthlyPayment=(price,n)=>price*monthlyRate/(1-Math.pow(1+monthlyRate,-n));
-const js=`const d=document;function hideExpired(){if(Date.now()>=Date.parse('2027-01-14T00:00:00+01:00')){d.querySelectorAll('[data-winter]').forEach(x=>x.remove());}if(Date.now()>=Date.parse('2027-01-02T00:00:00+01:00')){d.querySelectorAll('[data-newyear-hours]').forEach(x=>x.remove());}}hideExpired();window.addEventListener('focus',hideExpired);setInterval(hideExpired,60000);const q=d.querySelector('#product-search');if(q)q.addEventListener('input',()=>{const v=q.value.toLowerCase();d.querySelectorAll('[data-model]').forEach(e=>e.hidden=!e.textContent.toLowerCase().includes(v));});`;
+const js=`const d=document;function hideExpired(){if(Date.now()>=Date.parse('2027-01-14T00:00:00+01:00')){d.querySelectorAll('[data-winter]').forEach(x=>x.remove());}if(Date.now()>=Date.parse('2027-01-02T00:00:00+01:00')){d.querySelectorAll('[data-newyear-hours]').forEach(x=>x.remove());}}hideExpired();window.addEventListener('focus',hideExpired);setInterval(hideExpired,60000);const q=d.querySelector('#product-search');if(q)q.addEventListener('input',()=>{const v=q.value.toLowerCase();d.querySelectorAll('[data-model]').forEach(e=>e.hidden=!e.textContent.toLowerCase().includes(v));});
+// Resolve the old /producten#fragment links after the permanent redirect to /collectie/.
+const oldCatalog=window.location.pathname.match(/^((?:\\/fr|\\/en)?)\\/collectie\\/?$/);if(oldCatalog){const legacyAnchor={warmtepompen:'/product/warmtepompen/',rolluiken:'/product/rolluiken/',infrarood:'/collectie/infrarood/',robots:'/product/robots/',chemicalien:'/product/chemicalien/','neptune-v2':'/product/nodo-neptune-v2/','rubriek-verwarming':'/product/warmtepompen/','rubriek-veiligheid':'/product/rolluiken/','rubriek-wellness':'/collectie/infrarood/','rubriek-onderhoud':'/onderhoud/','rubriek-waterbehandeling':'/product/chemicalien/','rubriek-jacuzzi':'/collectie/spa/'};const hash=window.location.hash.slice(1).toLowerCase();if(Object.prototype.hasOwnProperty.call(legacyAnchor,hash))window.location.replace(oldCatalog[1]+legacyAnchor[hash]+window.location.search);}`;
 put('app.js',js+`
 const infraredButton=d.querySelector('[data-infrared-play]');
 if(infraredButton)infraredButton.addEventListener('click',()=>{const player=infraredButton.closest('.infrared-player');const iframe=d.createElement('iframe');iframe.src='https://www.youtube-nocookie.com/embed/ktkhN3MFQVw?autoplay=1&playsinline=1';iframe.title=infraredButton.dataset.title;iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';iframe.allowFullscreen=true;player.replaceChildren(iframe);iframe.focus();});
@@ -90,6 +92,7 @@ const copy={
  map:T('Route naar de showroom','Itinéraire vers le showroom','Directions to the showroom'),
 };
 const catKeys=['softub','spa','infrarood','saunaton','zwemspa'],serviceKeys=['warmtepompen','rolluiken','robots','chemicalien','onderhoud'],serviceImgs=['/images/heat-pump.jpg','/images/pool-cover.jpg','/images/pool-robot.jpg','/images/pool-chemicals.jpg','/images/pool-robot.jpg'];
+const publishedPaths=new Set();
 const langs=['nl','fr','en'],book='https://calendar.app.google/RL3wiNY9m8fuJHd69',map='https://www.google.com/maps/search/?api=1&query=Aqua-Wellness%2C%20Dorp%20111%2C%20Bonheiden&query_place_id=ChIJUdOIcsbjw0cRKWGsRDs4G08';
 const email=(subject='Aqua Wellness')=>'mailto:info@aqua-wellness.com?subject='+encodeURIComponent(subject),wa=(subject='Aqua Wellness')=>'https://wa.me/32470246430?text='+encodeURIComponent(subject);
 for(let i=0;i<langs.length;i++){
@@ -107,7 +110,7 @@ for(let i=0;i<langs.length;i++){
  const promo=()=>'<section class="promo" id="winteractie" data-winter><div class="promo-inner"><div class="promo-top"><div><div class="tag">'+e(t('winterLabel'))+'</div><h1>'+e(t('winterH'))+' <span>'+e(t('winterH2'))+'</span></h1><p>'+e(t('winterP'))+'</p></div><div class="pricing"><div class="price">'+e(t('price'))+'</div><div class="gross">'+e(t('gross'))+'</div><h2>'+e(t('promoOffer'))+'</h2><p class="smallnote">'+e(t('priceNote'))+'</p><div class="row">'+btn(url('/collectie/infrarood/#voorraadmodellen'),t('see'),'gold')+btn(book,t('book'),'light')+btn(wa(t('winterLabel')),'WhatsApp','outline')+'</div>'+budgetLink('light')+'</div></div>'+stockCards()+'<p class="terms">'+e(t('promoTerms'))+'</p><small>'+e(t('photoNote'))+'</small></div></section>';
  const foot='<footer class="footer"><div><a href="'+url('/')+'" class="logo">AQUA <b>WELLNESS</b></a><p>Dorp 111 · 2820 Bonheiden · België</p><a href="tel:+32470246430">+32 470 24 64 30</a><a href="mailto:info@aqua-wellness.com">info@aqua-wellness.com</a><a href="'+map+'">'+e(t('map'))+'</a></div><div><h3>'+e(nav[0])+'</h3>'+catKeys.map((k,j)=>'<a href="'+url('/collectie/'+k+'/')+'">'+e(t('categories')[j])+'</a>').join('')+'<a href="'+url('/zwembadservice/')+'">'+e(nav[2])+'</a></div><div><h3>'+e(nav[4])+'</h3><div class="socials"><a href="https://www.facebook.com/1506364032563784">Facebook</a><a href="https://www.instagram.com/aquawellness.be/">Instagram</a><a href="https://www.youtube.com/@aquawellness111">YouTube</a><a href="https://www.pinterest.com/kredietenopmaat/">Pinterest</a></div><a href="'+url('/privacy/')+'">'+e(t('privacy'))+'</a><a href="'+url('/cookies/')+'">'+e(t('cookies'))+'</a><a href="'+url('/legal/')+'">'+e(t('legal'))+'</a></div></footer><a class="wa" href="'+wa()+'">WhatsApp</a>';
  const header=p=>'<header><a class="logo" href="'+url('/')+'">AQUA <b>WELLNESS</b><small>BONHEIDEN</small></a><nav aria-label="Navigation"><a class="winter-nav" data-winter href="'+url('/#winteractie')+'">'+e(t('winterNav'))+'</a>'+['/collectie/','/onderhoud/','/zwembadservice/','/afspraak/','/contact/'].map((r,j)=>'<a href="'+url(r)+'">'+e(nav[j])+'</a>').join('')+'</nav><div class="languages">'+langLinks(p)+'</div>'+btn(book,t('book'))+'</header>';
- const page=(p,title,body)=>{const pp=(prefix+p).replace(/^\//,'').replace(/\/$/,'');put((pp?pp+'/':'')+'index.html','<!doctype html><html lang="'+l+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="https://www.aqua-wellness.com'+e(prefix+p)+'"><meta name="description" content="'+e(t('homeP'))+'"><title>'+e(title)+' | Aqua Wellness</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head><body>'+header(p)+'<main>'+body+'</main>'+foot+'</body></html>')};
+ const page=(p,title,body)=>{publishedPaths.add(prefix+p);const pp=(prefix+p).replace(/^\//,'').replace(/\/$/,'');put((pp?pp+'/':'')+'index.html','<!doctype html><html lang="'+l+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="https://www.aqua-wellness.com'+e(prefix+p)+'"><meta name="description" content="'+e(t('homeP'))+'"><title>'+e(title)+' | Aqua Wellness</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head><body>'+header(p)+'<main>'+body+'</main>'+foot+'</body></html>')};
  const wrap=body=>'<section class="wrap">'+body+'</section>',back=()=>'<a class="back" href="'+url('/collectie/')+'">← '+e(nav[0])+'</a>';
  const video=hasVideo?'<section class="wrap video-wrap" data-winter><div><div class="tag">'+e(t('winterLabel'))+'</div><h2>'+e(t('winterH2'))+'</h2><p>'+e(t('promoTerms'))+'</p>'+contact(t('winterLabel'))+'</div><video controls playsinline preload="none" poster="/videos/winteractie-taiyi-v4-poster.jpg" src="/videos/winteractie-taiyi-v4.mp4"></video></section>':'';
  page('/',t('title'),promo()+'<section class="hero"><div><div class="tag">Aqua Wellness · Bonheiden</div><h1>'+e(t('homeH'))+'</h1><p>'+e(t('homeP'))+'</p><div class="row">'+btn(url('/collectie/'),nav[0],'light')+btn(url('/contact/'),nav[4],'outline')+'</div></div></section>'+wrap('<h2>'+e(nav[0])+'</h2>'+cCards())+video+wrap('<h2 id="diensten">'+e(nav[2])+'</h2><p>'+e(t('serviceP'))+'</p>'+serviceCards())+wrap('<h2 id="onderhoud">'+e(nav[1])+'</h2><p>'+e(t('careP'))+'</p>'+btn(url('/onderhoud/'),nav[1]))+'<section class="band" id="over-ons"><h2>'+e(t('book'))+'</h2><p>Dorp 111, 2820 Bonheiden</p><div class="row">'+btn(book,t('book'))+btn(map,t('map'),'outline')+'</div></section><section id="contact">'+wrap('<h2>'+e(nav[4])+'</h2>'+contact())+'</section>');
@@ -137,8 +140,35 @@ for(let i=0;i<langs.length;i++){
  page('/legal/',t('legal'),wrap('<h1>'+e(t('legal'))+'</h1><p>AquaWellness BV<br>Dorp 111, 2820 Bonheiden, België<br>BE 1033.520.053<br><a href="mailto:info@aqua-wellness.com">info@aqua-wellness.com</a></p>'));
  page('/over-ons/',t('about'),wrap('<h1>'+e(t('about'))+'</h1><p>'+e(t('homeP'))+'</p>'+contact()));
 }
-put('robots.txt','User-agent: *\nAllow: /\n');put('_headers','/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n  Strict-Transport-Security: max-age=86400\n  Content-Security-Policy: default-src \'self\'; base-uri \'self\'; object-src \'none\'; frame-ancestors \'none\'; script-src \'self\'; style-src \'self\'; img-src \'self\'; font-src \'self\'; media-src \'self\'; connect-src \'self\'; frame-src https://www.youtube-nocookie.com; form-action \'self\'\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()\nhttps://:project.pages.dev/*\n  X-Robots-Tag: noindex, nofollow\nhttps://:version.:project.pages.dev/*\n  X-Robots-Tag: noindex, nofollow\n');
-put('_redirects','/producten /collectie/ 302\n/producten/ /collectie/ 302\n/producten/neptune-v2 /product/nodo-neptune-v2/ 302\n/producten/:id /product/:id/ 302\n/jacuzzi /product/nodo-neptune-v2/ 302\n/showroom /afspraak/ 302\n/collectie/hottubs /collectie/spa/ 302\n/collectie/saunas /collectie/infrarood/ 302\n');
+const officialOrigin='https://www.aqua-wellness.com';
+const sitemapUrls=[...publishedPaths].sort().map(p=>'  <url><loc>'+e(officialOrigin+p)+'</loc></url>').join('\n');
+put('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+sitemapUrls+'\n</urlset>\n');
+put('robots.txt','User-agent: *\nAllow: /\nSitemap: '+officialOrigin+'/sitemap.xml\n');put('_headers','/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n  Strict-Transport-Security: max-age=86400\n  Content-Security-Policy: default-src \'self\'; base-uri \'self\'; object-src \'none\'; frame-ancestors \'none\'; script-src \'self\'; style-src \'self\'; img-src \'self\'; font-src \'self\'; media-src \'self\'; connect-src \'self\'; frame-src https://www.youtube-nocookie.com; form-action \'self\'\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()\nhttps://:project.pages.dev/*\n  X-Robots-Tag: noindex, nofollow\nhttps://:version.:project.pages.dev/*\n  X-Robots-Tag: noindex, nofollow\n');
+// The legacy site's known public product routes have permanent, verified successors.
+// Unknown historic (dynamically added) product IDs have a temporary catalog fallback.
+// Do not redirect administrative paths or change the old project's data/hosting configuration.
+const legacyRoutes=new Map([
+ ['/producten','/collectie/'],
+ ['/producten/neptune-v2','/product/nodo-neptune-v2/'],
+ ['/producten/infrarood','/collectie/infrarood/'],
+ ['/jacuzzi','/product/nodo-neptune-v2/'],
+ ['/showroom','/afspraak/'],
+ ['/collectie/hottubs','/collectie/spa/'],
+ ['/collectie/saunas','/collectie/infrarood/']
+]);
+for(const id of [...models.map(p=>p.id),...stock.map(m=>'taiyi-mp-'+m),...serviceKeys]) {
+ legacyRoutes.set('/producten/'+id,'/product/'+id+'/');
+}
+const permanent=[],fallback=[];
+for(const prefix of ['', '/fr', '/en']){
+ for(const [from,to] of legacyRoutes){
+  if(!publishedPaths.has(prefix+to))throw Error('Missing redirect target '+prefix+to);
+  if(publishedPaths.has(prefix+from)||publishedPaths.has(prefix+from+'/'))throw Error('Redirect shadows live page '+prefix+from);
+  permanent.push(prefix+from+' '+prefix+to+' 301',prefix+from+'/ '+prefix+to+' 301');
+ }
+ fallback.push(prefix+'/producten/:id '+prefix+'/collectie/alles/ 302',prefix+'/producten/:id/ '+prefix+'/collectie/alles/ 302');
+}
+put('_redirects',permanent.concat(fallback).join('\n')+'\n');
 put('404.html','<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Aqua Wellness</title><link rel="stylesheet" href="/style.css"><main class="wrap"><h1>Pagina niet gevonden</h1><a class="btn" href="/">Aqua Wellness – Home</a></main></html>');
 console.log('Aqua Wellness build complete',models.length,'supplier-name references',stock.length,'stock models','video:',hasVideo);
 
